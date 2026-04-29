@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>属性別お手本アカウント</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=M+PLUS+1p:wght@900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+body{
+  background:#FDF5EE;color:#2D1A0E;
+  font-family:'Noto Sans JP',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:none;
+}
+:root{
+  --bg:#FDF5EE;--bg2:#FAF0E6;
+  --or:#FF6B35;--or2:#E85A25;
+  --tx:#2D1A0E;--txm:#7A4A2A;--txs:#B8896A;
+  --card:#fff;--bdr:#F0D5BE;--tag:#FFF0E6;
+}
+
+/* ── TOPBAR ── */
+.topbar{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 16px;
+  padding-top:calc(12px + env(safe-area-inset-top));
+  padding-left:max(16px,env(safe-area-inset-left));
+  padding-right:max(16px,env(safe-area-inset-right));
+  border-bottom:1.5px solid var(--bdr);
+  background:var(--bg);
+  position:sticky;top:0;z-index:100;
+}
+.tl{flex:1;min-width:0;}
+.bar-sub{
+  font-family:'M PLUS 1p',sans-serif;
+  font-size:11px;font-weight:900;color:var(--or);
+  letter-spacing:0.08em;margin-bottom:2px;
+  display:flex;align-items:center;gap:4px;
+}
+.bar-main{
+  font-family:'M PLUS 1p',sans-serif;
+  font-size:22px;font-weight:900;color:var(--tx);
+  line-height:1.2;
+}
+.br{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.cnt{
+  font-size:11px;font-weight:900;color:var(--or);
+  background:var(--tag);padding:0 12px;
+  border-radius:20px;border:1.5px solid var(--bdr);
+  white-space:nowrap;height:38px;display:flex;align-items:center;
+}
+.ab{
+  font-size:13px;font-weight:900;color:#fff;background:var(--or);
+  padding:0 18px;border-radius:20px;border:none;cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;height:38px;
+  display:flex;align-items:center;
+}
+.ab:active{background:var(--or2);}
+
+/* ── FILTER ── */
+.fa{
+  padding:9px 16px 11px;
+  padding-left:max(16px,env(safe-area-inset-left));
+  padding-right:max(16px,env(safe-area-inset-right));
+  position:sticky;
+  top:calc(66px + env(safe-area-inset-top));
+  z-index:90;background:var(--bg);
+  border-bottom:1.5px solid var(--bdr);
+}
+.fl{
+  font-size:9px;font-weight:900;letter-spacing:0.18em;
+  color:var(--txs);text-transform:uppercase;margin-bottom:6px;
+}
+.fs{
+  display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  scroll-snap-type:x mandatory;
+}
+.fs::-webkit-scrollbar{display:none;}
+.fb{
+  flex-shrink:0;font-size:12px;font-weight:900;
+  padding:0 14px;border-radius:20px;
+  border:1.5px solid var(--bdr);color:var(--txm);
+  background:var(--card);cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;
+  white-space:nowrap;height:36px;
+  display:inline-flex;align-items:center;
+  scroll-snap-align:start;
+  -webkit-user-select:none;user-select:none;
+}
+.fb:active{border-color:var(--or);color:var(--or);}
+.fb.on{background:var(--or);border-color:var(--or);color:#fff;}
+
+/* ── CATEGORY ── */
+.cs{
+  padding:22px max(16px,env(safe-area-inset-left)) 0
+       max(16px,env(safe-area-inset-right));
+}
+.ce{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:900;letter-spacing:0.12em;
+  color:var(--or);text-transform:uppercase;margin-bottom:6px;
+}
+.cn{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:20px;height:20px;border-radius:50%;
+  background:var(--tag);border:1.5px solid var(--bdr);
+  font-size:11px;font-weight:900;color:var(--or);
+}
+.ct{
+  font-family:'M PLUS 1p',sans-serif;
+  font-size:26px;font-weight:900;color:var(--tx);
+  line-height:1.2;margin-bottom:5px;
+  display:flex;align-items:center;gap:7px;
+}
+.cs2{
+  font-size:12px;color:var(--txm);line-height:1.7;margin-bottom:14px;
+}
+
+/* ── CARDS ── */
+.cl{display:flex;flex-direction:column;gap:10px;}
+.account-card{
+  border:1.5px solid var(--bdr);border-radius:16px;
+  padding:18px 16px 18px 20px;
+  background:var(--card);position:relative;overflow:hidden;
+  transition:border-color 0.15s;
+}
+.account-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:5px;background:var(--or);border-radius:5px 0 0 5px;
+}
+.account-card:active{border-color:var(--or);}
+.card-inner{display:flex;align-items:center;gap:12px;}
+.card-num{
+  font-size:12px;font-weight:900;color:var(--or);
+  width:20px;text-align:center;flex-shrink:0;opacity:0.55;
+}
+.card-body{flex:1;min-width:0;}
+.card-name{
+  font-size:20px;font-weight:900;color:var(--tx);
+  margin-bottom:9px;line-height:1.2;word-break:break-all;
+}
+.card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.tag{
+  font-size:11px;font-weight:900;color:var(--or);
+  background:var(--tag);padding:4px 12px;
+  border-radius:20px;border:1px solid var(--bdr);
+}
+.ig-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:900;color:#fff;background:var(--or);
+  padding:0 18px;border-radius:20px;
+  text-decoration:none;border:none;cursor:pointer;
+  font-family:'Noto Sans JP',sans-serif;
+  height:42px;-webkit-user-select:none;user-select:none;
+}
+.ig-btn:active{background:var(--or2);}
+.del-btn{
+  flex-shrink:0;width:40px;height:40px;border-radius:50%;
+  border:1.5px solid var(--bdr);background:var(--bg);
+  color:var(--txs);cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+}
+.del-btn:active{border-color:var(--or);color:var(--or);}
+
+.dv{
+  height:1.5px;
+  margin:22px max(16px,env(safe-area-inset-left)) 0;
+  background:var(--bdr);
+}
+.empty{
+  padding:2.5rem;text-align:center;
+  color:var(--txs);font-size:13px;font-weight:700;
+}
+
+/* ── FOOTER ── */
+.footer{
+  padding:20px max(16px,env(safe-area-inset-right))
+          calc(20px + env(safe-area-inset-bottom))
+          max(16px,env(safe-area-inset-left));
+  border-top:1.5px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;margin-top:1.5rem;
+}
+.footer-title{
+  font-family:'M PLUS 1p',sans-serif;font-size:14px;font-weight:900;
+  color:var(--or);display:flex;align-items:center;gap:5px;
+}
+.footer-note{font-size:10px;color:var(--txs);}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(45,26,14,0.5);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:200;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity 0.25s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-sheet{
+  width:100%;max-width:600px;
+  background:var(--bg);
+  border:1.5px solid var(--bdr);border-bottom:none;
+  border-radius:22px 22px 0 0;
+  max-height:90vh;max-height:90dvh;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+  padding-bottom:env(safe-area-inset-bottom);
+  transform:translateY(100%);
+  transition:transform 0.3s cubic-bezier(0.32,0.72,0,1);
+}
+.modal-overlay.open .modal-sheet{transform:translateY(0);}
+.modal-handle{
+  width:40px;height:4px;border-radius:2px;
+  background:var(--bdr);margin:12px auto 0;
+}
+.modal-head{
+  padding:16px 18px 14px;
+  border-bottom:1.5px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;
+  position:sticky;top:0;background:var(--bg);z-index:1;
+}
+.modal-title{
+  font-family:'M PLUS 1p',sans-serif;font-size:19px;font-weight:900;
+  color:var(--tx);display:flex;align-items:center;gap:7px;
+}
+.modal-close{
+  width:44px;height:44px;border-radius:50%;
+  border:1.5px solid var(--bdr);background:var(--bg2);
+  color:var(--txm);cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+}
+.modal-close:active{border-color:var(--or);color:var(--or);}
+.modal-body{padding:18px;}
+
+.step-label{
+  font-size:10px;font-weight:900;letter-spacing:0.18em;
+  color:var(--or);text-transform:uppercase;margin-bottom:9px;
+}
+.url-wrap{position:relative;}
+.url-input{
+  width:100%;padding:14px 48px 14px 16px;
+  background:var(--card);border:1.5px solid var(--bdr);
+  border-radius:14px;color:var(--tx);
+  font-size:16px;font-family:'Noto Sans JP',sans-serif;
+  outline:none;min-height:52px;-webkit-appearance:none;
+}
+.url-input:focus{border-color:var(--or);}
+.url-input::placeholder{color:var(--txs);}
+.url-clear{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  background:none;border:none;color:var(--txs);cursor:pointer;
+  font-size:18px;min-width:44px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
+}
+.url-preview{
+  margin-top:10px;padding:13px 16px;
+  background:var(--tag);border:1.5px solid var(--bdr);
+  border-radius:12px;display:none;
+}
+.url-preview.show{display:block;}
+.preview-label{
+  font-size:10px;font-weight:900;letter-spacing:0.15em;
+  color:var(--or);margin-bottom:3px;
+}
+.preview-handle{font-size:19px;font-weight:900;color:var(--tx);}
+.info-box{
+  margin-bottom:13px;padding:13px 16px;
+  background:var(--tag);border:1.5px solid var(--bdr);border-radius:12px;
+}
+.info-name{font-size:16px;font-weight:900;color:var(--tx);margin-bottom:2px;}
+.info-note{font-size:13px;color:var(--txm);}
+.cat-grid{display:flex;flex-direction:column;gap:8px;}
+.cat-check{
+  display:flex;align-items:center;gap:12px;padding:0 16px;
+  border-radius:14px;border:1.5px solid var(--bdr);
+  background:var(--card);cursor:pointer;
+  -webkit-user-select:none;user-select:none;min-height:52px;
+}
+.cat-check:active{border-color:var(--or);}
+.cat-check.sel{border-color:var(--or);background:var(--tag);}
+.check-box{
+  width:22px;height:22px;border-radius:6px;flex-shrink:0;
+  border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;
+}
+.cat-check.sel .check-box{background:var(--or);border-color:var(--or);}
+.check-mark{display:none;font-size:13px;color:#fff;font-weight:900;}
+.cat-check.sel .check-mark{display:block;}
+.check-label{font-size:14px;font-weight:700;color:var(--txm);flex:1;}
+.check-badge{
+  font-size:12px;font-weight:900;color:var(--or);
+  background:var(--tag);padding:3px 10px;
+  border-radius:10px;border:1px solid var(--bdr);
+}
+.sel-count{margin-top:7px;font-size:13px;color:var(--txs);text-align:right;}
+.confirm-card{
+  padding:15px 15px 15px 19px;background:var(--tag);
+  border:1.5px solid var(--bdr);border-left:5px solid var(--or);
+  border-radius:0 14px 14px 0;margin-bottom:13px;
+}
+.confirm-name{font-size:19px;font-weight:900;color:var(--tx);margin-bottom:9px;}
+.confirm-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.confirm-tag{
+  font-size:13px;font-weight:900;color:#fff;
+  background:var(--or);padding:5px 15px;border-radius:20px;
+}
+.btn-row{display:flex;gap:10px;margin-top:16px;}
+.btn-primary{
+  flex:1;border-radius:25px;border:none;cursor:pointer;
+  font-size:16px;font-weight:900;color:#fff;background:var(--or);
+  font-family:'Noto Sans JP',sans-serif;min-height:52px;
+}
+.btn-primary:disabled{opacity:0.35;cursor:not-allowed;}
+.btn-primary:active:not(:disabled){background:var(--or2);}
+.btn-secondary{
+  padding:0 20px;border-radius:25px;
+  border:1.5px solid var(--bdr);background:var(--bg2);
+  font-size:16px;font-weight:900;color:var(--txm);
+  cursor:pointer;font-family:'Noto Sans JP',sans-serif;min-height:52px;
+}
+.btn-secondary:active{border-color:var(--or);color:var(--or);}
+
+.toast{
+  position:fixed;
+  bottom:calc(24px + env(safe-area-inset-bottom));
+  left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--tx);color:#fff;
+  padding:11px 24px;border-radius:25px;
+  font-size:14px;font-weight:900;z-index:999;
+  transition:transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  white-space:nowrap;max-width:calc(100vw - 32px);
+  pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+.wrap{max-width:600px;margin:0 auto;padding-bottom:calc(3rem + env(safe-area-inset-bottom));}
+</style>
+</head>
+<body>
+
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="onOverlayClick(event)">
+  <div class="modal-sheet" id="modalSheet">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const F='<svg style="width:12px;height:12px;flex-shrink:0;vertical-align:middle" viewBox="0 0 24 24" fill="#FF6B35"><path d="M12 2C12 2 9 6 9 10C9 10 7 8 7 6C7 6 4 9 4 14C4 18.4 7.6 22 12 22C16.4 22 20 18.4 20 14C20 9 14 4 12 2ZM12 20C9.8 20 8 18.2 8 16C8 13.5 10 11.5 10 11.5C10 11.5 10.5 13 12 13C13.5 13 14 11 14 11C14 11 16 12.5 16 16C16 18.2 14.2 20 12 20Z"/></svg>';
+const FL='<svg style="width:22px;height:22px;flex-shrink:0;vertical-align:middle" viewBox="0 0 24 24" fill="#FF6B35"><path d="M12 2C12 2 9 6 9 10C9 10 7 8 7 6C7 6 4 9 4 14C4 18.4 7.6 22 12 22C16.4 22 20 18.4 20 14C20 9 14 4 12 2ZM12 20C9.8 20 8 18.2 8 16C8 13.5 10 11.5 10 11.5C10 11.5 10.5 13 12 13C13.5 13 14 11 14 11C14 11 16 12.5 16 16C16 18.2 14.2 20 12 20Z"/></svg>';
+const IGS='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>';
+
+const CATS=[
+  {id:'male-under30',label:'30代以下・男性',title:'30代以下 男性',sub:'若い世代の男性へ向けた発信。トレンド感・スピード感・自己成長がキーワード。',accounts:[{name:'@riku_ai__',tags:['#AI副業','#若手男性']},{name:'@aoi_ai_gpt',tags:['#ChatGPT','#男性向け']},{name:'@itota_ai',tags:['#AI発信','#男性向け']},{name:'@tacos_jp8',tags:['#副業','#若手男性']},{name:'@asahi_insta22',tags:['#インスタ運用','#若手男性']}]},
+  {id:'female-under30',label:'30代以下・女性',title:'30代以下 女性',sub:'若い女性へ向けた発信。共感・ライフスタイル・憧れの世界観が軸。',accounts:[{name:'@yui_ai_life',tags:['#AI×ライフスタイル','#女性向け']},{name:'@risa_ai_insta',tags:['#AIインスタ運用','#女性向け']},{name:'@mikimiki1021',tags:['#Canva×AI','#トレンド発信']},{name:'@miyu_ai_insta',tags:['#AI副業','#女性向け']}]},
+  {id:'male-30to50',label:'30〜50代・男性',title:'30〜50代 男性',sub:'本業を持つ働き盛りの男性。時短・副業・資産形成への強い関心。',accounts:[{name:'@yuta_chatgpt',tags:['#会社員','#圧倒的時短']},{name:'@shu_ai_skill',tags:['#会社員','#圧倒的時短']},{name:'@kyoheiai',tags:['#会社員','#圧倒的時短']},{name:'@takumu_ai_sns',tags:['#会社員','#圧倒的時短']},{name:'@takuma.ai.excel',tags:['#Excel×AI','#業務効率化']},{name:'@bon_ai_free',tags:['#無料AIツール','#時短']},{name:'@n1.insta.fukugyo',tags:['#副業','#会社員']},{name:'@ai_side_hustle_',tags:['#バズ動画','#AI副業']},{name:'@yamato_ai_2026',tags:['#AI副業','#スピード感']},{name:'@sinzi_ai_sns',tags:['#SNS×AI','#副業']},{name:'@y__fixer',tags:['#物販×AI','#副業']}]},
+  {id:'female-30to50',label:'30〜50代・女性',title:'30〜50代 女性',sub:'家事・育児・仕事を両立する女性。安心感と実用性が刺さる。',accounts:[{name:'@mikimiki1021',tags:['#Canva×AI','#子育て中']},{name:'@yui_ai_life',tags:['#AI×ライフスタイル','#実用的']},{name:'@risa_ai_insta',tags:['#AIインスタ','#女性向け']},{name:'@mio_ai_insta_',tags:['#AI副業','#女性向け']}]},
+  {id:'male-over50',label:'50代以上・男性',title:'50代以上 男性',sub:'定年前後の男性。セカンドキャリア・年金不安・スマホ活用への関心が高い。',accounts:[{name:'@ryu_ai40',tags:['#AI×40〜50代','#セカンドキャリア']},{name:'@fine_ai_consulting',tags:['#AIコンサル','#ビジネス']},{name:'@bon_ai_free',tags:['#無料AIツール','#初心者向け']},{name:'@mitsu_ai_vison',tags:['#会社員','#圧倒的時短']}]},
+  {id:'female-over50',label:'50代以上・女性',title:'50代以上 女性',sub:'子育て後・更年期世代の女性。自分時間・健康・自己実現がテーマ。',accounts:[{name:'@mikimiki1021',tags:['#Canva×AI','#シニア女性向け']},{name:'@yui_ai_life',tags:['#AI×ライフ','#女性向け']},{name:'@risa_ai_insta',tags:['#AIインスタ','#女性向け']}]},
+  {id:'housewife',label:'主婦（子持ち）',title:'主婦（子持ち）',sub:'外に働きに出られない・スマホだけで安全にお小遣いを稼ぎたいママ層。',accounts:[{name:'@riko_insta_ai',tags:['#主婦・ママ','#スマホ完結']},{name:'@yuri_insta_oni',tags:['#主婦・ママ','#スマホ完結']},{name:'@yuriask.ai',tags:['#主婦・ママ','#AI副業']}]},
+  {id:'reversal',label:'人生逆転系',title:'人生逆転系',sub:'借金・詐欺被害・人生を変えるための強い渇望がある層。現状打破への切迫感が強い。',accounts:[{name:'@marketer_osaru1',tags:['#一発逆転','#最強の教育']},{name:'@mikami_01_',tags:['#一発逆転','#最強の教育']},{name:'@marke_hakase',tags:['#一発逆転','#論理的説得力']},{name:'@sakisns_ad',tags:['#一発逆転','#論理的説得力']},{name:'@reo_sns',tags:['#一発逆転','#強烈なコピー']},{name:'@misawo0930',tags:['#一発逆転','#強烈なコピー']},{name:'@hayate_ai_fukugyo',tags:['#AI副業','#逆転思考']}]},
+  {id:'buyresell',label:'物販系',title:'物販系',sub:'せどり・転売・Amazon・メルカリなど物販で稼ぎたい層。実績と再現性が重要。',accounts:[{name:'@miki_furima_teacher_',tags:['#フリマ物販','#メルカリ']},{name:'@erika.setoyama.official',tags:['#メルカリ塾','#物販スクール']},{name:'@cocochan_mamawork',tags:['#おうち物販','#ママ向け']}]},
+];
+
+let af='all',modalStep=1,modalHandle='',modalCats=[],addedAccts={};
+
+function totalCount(){return CATS.reduce((s,c)=>s+c.accounts.length+(addedAccts[c.id]||[]).length,0);}
+function getAccounts(id){return[...CATS.find(c=>c.id===id).accounts,...(addedAccts[id]||[])];}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+function deleteAdded(catId,nm){
+  if(!addedAccts[catId])return;
+  addedAccts[catId]=addedAccts[catId].filter(a=>a.name!==nm);
+  render();showToast(nm+' を削除しました');
+}
+
+function addAccount(){
+  if(!modalHandle||!modalCats.length)return;
+  modalCats.forEach(id=>{
+    if(!addedAccts[id])addedAccts[id]=[];
+    addedAccts[id].push({name:modalHandle,tags:['#'+CATS.find(c=>c.id===id).label.replace(/[・\s]/g,'')],added:true});
+  });
+  closeModal();render();showToast(modalHandle+' を追加しました');
+}
+
+function parseHandle(v){
+  v=v.trim();
+  const m=v.match(/instagram\.com\/([a-zA-Z0-9._]+)/);
+  if(m)return'@'+m[1].replace(/\/$/,'');
+  if(/^@[a-zA-Z0-9._]+$/.test(v))return v;
+  if(/^[a-zA-Z0-9._]+$/.test(v)&&v.length>1)return'@'+v;
+  return null;
+}
+
+// Modal
+function openModal(){
+  modalStep=1;modalHandle='';modalCats=[];
+  renderModal();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+function onOverlayClick(e){
+  if(e.target===document.getElementById('modalOverlay'))closeModal();
+}
+
+function renderModal(){
+  const titles=['アカウントを追加','カテゴリを選択','確認'];
+  document.getElementById('modalTitle').innerHTML=FL+' '+titles[modalStep-1];
+  const body=document.getElementById('modalBody');
+
+  if(modalStep===1){
+    body.innerHTML=`
+      <div class="step-label">STEP 1 — URLまたは@ハンドルを入力</div>
+      <div class="url-wrap">
+        <input class="url-input" id="urlInput" type="text" inputmode="url"
+          autocomplete="off" autocapitalize="none" spellcheck="false"
+          placeholder="https://www.instagram.com/username/"
+          oninput="onUrlChange(this.value)">
+        <button class="url-clear" onclick="clearUrl()">×</button>
+      </div>
+      <div class="url-preview" id="urlPreview">
+        <div class="preview-label">認識されたアカウント</div>
+        <div class="preview-handle" id="previewHandle"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="step1Next" disabled onclick="goStep(2)">次へ → カテゴリを選択</button>
+      </div>`;
+  }else if(modalStep===2){
+    const catHtml=CATS.map(c=>`
+      <div class="cat-check${modalCats.includes(c.id)?' sel':''}" onclick="toggleCat('${c.id}')">
+        <div class="check-box"><span class="check-mark">✓</span></div>
+        <span class="check-label">${c.label}</span>
+        <span class="check-badge">${getAccounts(c.id).length}</span>
+      </div>`).join('');
+    body.innerHTML=`
+      <div class="step-label">STEP 2 — カテゴリを選択（最大3つ）</div>
+      <div class="info-box">
+        <div class="info-name">${modalHandle}</div>
+        <div class="info-note">カテゴリは最大3つまで選択できます</div>
+      </div>
+      <div class="cat-grid">${catHtml}</div>
+      <div class="sel-count">選択中: <strong>${modalCats.length}</strong> / 3</div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(1)">← 戻る</button>
+        <button class="btn-primary" ${!modalCats.length?'disabled':''} onclick="goStep(3)">確認へ →</button>
+      </div>`;
+  }else{
+    const tagsHtml=modalCats.map(id=>'<span class="confirm-tag">'+CATS.find(c=>c.id===id).label+'</span>').join('');
+    body.innerHTML=`
+      <div class="step-label">STEP 3 — 内容を確認して追加</div>
+      <div class="confirm-card">
+        <div class="confirm-name">${modalHandle}</div>
+        <div class="confirm-tags">${tagsHtml}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-secondary" onclick="goStep(2)">← 戻る</button>
+        <button class="btn-primary" onclick="addAccount()">追加する</button>
+      </div>`;
+  }
+}
+
+function onUrlChange(v){
+  const h=parseHandle(v)||'';
+  modalHandle=h;
+  const prev=document.getElementById('urlPreview');
+  const btn=document.getElementById('step1Next');
+  if(h){
+    prev.classList.add('show');
+    document.getElementById('previewHandle').textContent=h;
+    btn.disabled=false;
+  }else{
+    prev.classList.remove('show');
+    btn.disabled=true;
+  }
+}
+function clearUrl(){
+  document.getElementById('urlInput').value='';
+  onUrlChange('');
+}
+function goStep(n){
+  modalStep=n;renderModal();
+}
+function toggleCat(id){
+  const i=modalCats.indexOf(id);
+  if(i>-1){modalCats.splice(i,1);}
+  else if(modalCats.length<3){modalCats.push(id);}
+  renderModal();
+}
+
+// Main render
+function render(){
+  const filtered=af==='all'?CATS:CATS.filter(c=>c.id===af);
+  const fbs=['<button class="fb'+(af==='all'?' on':'')+'" onclick="setFilter(\'all\')">すべて</button>',
+    ...CATS.map(c=>'<button class="fb'+(af===c.id?' on':'')+'" onclick="setFilter(\''+c.id+'\')">'+c.label+'</button>')
+  ].join('');
+
+  const secs=filtered.map((cat,i)=>{
+    const accs=getAccounts(cat.id);
+    const cards=accs.length?accs.map((a,j)=>`
+      <div class="account-card">
+        <div class="card-inner">
+          <span class="card-num">${String(j+1).padStart(2,'0')}</span>
+          <div class="card-body">
+            <div class="card-name">${a.name}</div>
+            <div class="card-tags">${a.tags.map(t=>'<span class="tag">'+t+'</span>').join('')}</div>
+            <a class="ig-btn" href="https://www.instagram.com/${a.name.replace('@','')}" target="_blank" rel="noopener">${IGS} Instagramを見る</a>
+          </div>
+          ${a.added?`<button class="del-btn" onclick="deleteAdded('${cat.id}','${a.name}')">×</button>`:''}
+        </div>
+      </div>`).join(''):'<div class="empty">アカウントを追加予定</div>';
+
+    return`${i>0?'<div class="dv"></div>':''}
+    <div class="cs">
+      <div class="ce">${F} ${cat.label}<span class="cn">${accs.length}</span></div>
+      <div class="ct">${FL} ${cat.title}</div>
+      <div class="cs2">${cat.sub}</div>
+      <div class="cl">${cards}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('app').innerHTML=`
+    <div class="topbar">
+      <div class="tl">
+        <div class="bar-sub">${F} 最短で伸ばす！</div>
+        <div class="bar-main">属性別<br>お手本アカウント</div>
+      </div>
+      <div class="br">
+        <span class="cnt">${totalCount()} accounts</span>
+        <button class="ab" onclick="openModal()">追加</button>
+      </div>
+    </div>
+    <div class="fa">
+      <div class="fl">カテゴリで絞り込む</div>
+      <div class="fs">${fbs}</div>
+    </div>
+    <div>${secs}</div>
+    <div class="footer">
+      <span class="footer-title">${F} 属性別お手本アカウント</span>
+      <span class="footer-note">SNSスクール 生徒専用</span>
+    </div>`;
+}
+
+function setFilter(id){
+  af=id;render();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+render();
+</script>
+</body>
+</html>
